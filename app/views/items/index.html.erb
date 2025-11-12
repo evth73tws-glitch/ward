@@ -1,0 +1,54 @@
+<h1>TOPページ</h1>
+<h3>投稿を検索</h3>
+ <%= form_tag({controller:"items",action:"index"}, method: :get) do %>
+   <%= text_field_tag :search %>
+   <%= submit_tag '検索する'  %>
+   <%= link_to "投稿一覧へ戻る", items_path, class: "btn btn-secondary" %>
+<% end %>
+
+</div>
+ <%= form_tag({controller:"items",action:"index"}, method: :get) do %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+    <%= submit_tag '検索' %>
+<% end %>
+
+<h3>一覧ページ</h3>
+<%= link_to "新規投稿へ", new_item_path %>
+<div class="items-container">
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+
+<% @items.each do |t| %>
+     <% if user_signed_in? %>
+      <% if current_user.already_liked?(t) %>
+          <%= button_to item_like_path(id: t.id, item_id: t.id), method: :delete do %>
+              <p>いいねを取り消す</p><%= t.likes.count %>
+          <% end %>
+      <% else %>
+          <%= button_to item_likes_path(id: t.id, item_id: t.id), method: :post do %>
+              <p>いいね</p><%= t.likes.count %>
+          <% end %>
+      <% end %>
+  <% else %>
+      <p>いいねの数 = </p><%= t.likes.count %>
+  <% end %>
+    <div class="item">
+
+      <% if t.image.attached? %>
+            <%= image_tag t.image, size: '250x200'%>
+      <% end %>
+      <%= t.item_name %>
+      <%= t.content %>
+      <%= t.image %>
+   
+     <%= t.created_at %>
+      <%= button_to "編集する", edit_item_path(t.id), method: :get %>
+      <%= button_to "削除する", item_path(t.id), method: :delete %> 
+      <%= link_to "詳細へ", item_path(t.id) %>
+<% end %>
+
+
+
