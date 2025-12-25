@@ -59,7 +59,7 @@ group :test do
 end
 gem 'devise'
 gem 'dotenv-rails'
-gem 'cloudinary', '~> 1.26'
+gem 'cloudinary', '~> 2.4'
 gem 'ffi', '~> 1.17', '>= 1.17.2'
 group :production do
   gem 'pg'
